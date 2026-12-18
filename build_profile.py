@@ -42,7 +42,7 @@ INFO = [
     ("kv", "Shell", "fish"),
     ("blank",),
     ("kv", "Currently", "Deep RL for AV control @ MetaDrive"),
-    ("kv", "Teams", "Gamaforce UAV, Elins Aeromodelling"),
+    ("kv", "Teams", "Gamaforce UAV, ERC Aeromodelling"),
     ("kv", "Trophies", "KRTI national wins, 1 granted patent"),
     ("blank",),
     ("kv", "Languages.Programming", "C, C++, Python"),
