@@ -1,0 +1,35 @@
+name: Build profile
+
+on:
+  schedule:
+    - cron: "17 23 * * *"   # daily, 06:17 WIB (refreshes stats)
+  workflow_dispatch:         # run by hand from the Actions tab
+  push:
+    paths: ["build_profile.py", "avatar.*", "gallery/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Build card + gallery
+        env:
+          # Optional: a classic PAT (read:user, repo) saved as secret ACCESS_TOKEN also counts private commits.
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python build_profile.py
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dark_mode.svg light_mode.svg stats_cache.json
+          [ -f gallery.svg ] && git add gallery.svg
+          git diff --cached --quiet || git commit -m "Rebuild profile card"
+          git push
